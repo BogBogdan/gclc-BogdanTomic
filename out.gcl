@@ -1,0 +1,111 @@
+% 1. Definisanje dimenzija i granica (100mm x 100mm)
+dim 500 300
+
+% 2. Definisanje cetiri ugaone tacke kvadrata
+point A 100 100        % Donji levi
+point B 200 100      % Donji desni
+point C 200 200    % Gornji desni
+point D 100 200      % Gornji levi
+
+% 3. Crtanje spoljnog kvadrata (granica)
+drawsegment A B
+drawsegment B C
+drawsegment C D
+drawsegment D A
+
+point H1_start 100 133.33
+point H1_end 200 133.33
+point H2_start 100 166.67
+point H2_end 200 166.67
+point V1_start 133.33 100
+point V1_end 133.33 200
+point V2_start 166.67 100
+point V2_end 166.67 200
+
+% 5. Crtanje mreze
+drawsegment H1_start H1_end
+drawsegment H2_start H2_end
+drawsegment V1_start V1_end
+drawsegment V2_start V2_end
+
+point HT 500 150
+cmark_lb HT
+
+line LineA A HT
+line LineB B HT
+line LineC C HT
+line LineD D HT
+
+line LineH1_start H1_start HT
+line LineH1_end H1_end HT
+line LineH2_start H2_start HT
+line LineH2_end H2_end HT
+
+line LineV1_start V1_start HT
+line LineV1_end V1_end HT
+line LineV2_start V2_start HT
+line LineV2_end V2_end HT
+
+% drawline LineV1_start
+% drawline LineV1_end
+
+line LineX1 H1_start H1_end
+line LineX2 H2_start H2_end
+
+% drawline LineA
+% drawline LineB
+% drawline LineC
+% drawline LineD
+
+% drawline LineX2
+% drawline LineX1
+
+intersec A_copy LineA LineX1
+intersec B_copy LineB LineX1
+intersec C_copy LineC LineX2
+intersec D_copy LineD LineX2
+
+line priv1 D_copy A_copy
+line priv2 C_copy B_copy
+
+drawsegment A_copy B_copy
+drawsegment B_copy C_copy
+drawsegment C_copy D_copy
+drawsegment D_copy A_copy
+
+intersec H1_start_copy LineH1_start priv1
+intersec H1_end_copy LineH1_end priv2
+intersec H2_start_copy LineH2_start priv1
+intersec H2_end_copy LineH2_end priv2
+
+intersec V1_start_copy LineV1_start LineX1
+intersec V1_end_copy LineV1_end LineX2
+intersec V2_start_copy LineV2_start LineX1
+intersec V2_end_copy LineV2_end LineX2
+
+drawsegment H1_start_copy H1_end_copy
+drawsegment H2_start_copy H2_end_copy
+drawsegment V1_start_copy V1_end_copy
+drawsegment V2_start_copy V2_end_copy
+
+point R 250 150 400 150
+
+point mid1 250 150
+point mid2 250 100
+line MID mid1 mid2
+
+perp Rline R LineX1
+drawline MID
+
+intersec Rhelp Rline LineX1
+sim R_copy MID R
+
+perp Rline_copy R_copy LineX1
+intersec Rhelp_copy Rline_copy LineX1
+
+circle Krug R Rhelp
+circle Krug_copy R_copy Rhelp_copy
+drawcircle Krug
+drawcircle Krug_copy
+
+
