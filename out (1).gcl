@@ -1,129 +1,102 @@
 dim 500 300
-point C1p1 100 100 
-point C1p2 100 120
-point C2p1 150 100
-point C2p2 150 120
-point C3p1 200 100
-point C3p2 200 120
-point C4p1 100 150
-point C4p2 100 170
-point C5p1 100 200
-point C5p2 100 220
-point C6p1 150 200
-point C6p2 150 220
-point C7p1 200 150
-point C7p2 200 170
-point C8p1 200 200
-point C8p2 200 220
-circle C1 C1p1 C1p2
-circle C2 C2p1 C2p2
-circle C3 C3p1 C3p2
-circle C4 C4p1 C4p2
-circle C5 C5p1 C5p2
-circle C6 C6p1 C6p2
-circle C7 C7p1 C7p2
-circle C8 C8p1 C8p2
+
+array Cx { 8 }
+array Cy { 8 }
+number Cx[1] 100   number Cy[1] 100
+number Cx[2] 150   number Cy[2] 100
+number Cx[3] 200   number Cy[3] 100
+number Cx[4] 100   number Cy[4] 150
+number Cx[5] 100   number Cy[5] 200
+number Cx[6] 150   number Cy[6] 200
+number Cx[7] 200   number Cy[7] 150
+number Cx[8] 200   number Cy[8] 200
+
 color 140 159 179
-drawcircle C1
-drawcircle C2
-drawcircle C3
-drawcircle C4
-drawcircle C5
-drawcircle C6
-drawcircle C7
-drawcircle C8
-fillcircle C1
-fillcircle C2
-fillcircle C3
-fillcircle C4
-fillcircle C5
-fillcircle C6
-fillcircle C7
-fillcircle C8
+number i 1
+while { i <= 8 }
+{
+    expression y2 { Cy[i] + 20 }
+    point Cp1_[i] Cx[i] Cy[i]
+    point Cp2_[i] Cx[i] y2
+    circle C_[i] Cp1_[i] Cp2_[i]
+    drawcircle C_[i]
+    fillcircle C_[i]
+    expression i { i + 1 }
+}
+
 point mid1 500 150
 cmark_l mid1
-line LineC1p1mid C1p1 mid1
-line LineC1p2mid C1p2 mid1
-line LineC4p1mid C4p1 mid1
-line LineC4p2mid C4p2 mid1
-line LineC5p1mid C5p1 mid1
-line LineC5p2mid C5p2 mid1
-point pomc1 320 0
-point pomc2 320 300
-point pomc3 345 0 
-point pomc4 345 300
-point pomc5 370 0
-point pomc6 370 300
-line linepom1 pomc1 pomc2
-line linepom2 pomc3 pomc4
-line linepom3 pomc5 pomc6
-% drawline linepom1
-% drawline linepom2
-% drawline linepom3
-intersec C1p1_copy LineC1p1mid linepom1
-intersec C1p2_copy LineC1p2mid linepom1
-intersec C4p1_copy LineC4p1mid linepom1
-intersec C4p2_copy LineC4p2mid linepom1
-intersec C5p1_copy LineC5p1mid linepom1
-intersec C5p2_copy LineC5p2mid linepom1
-perp LineC2p1 C1p1_copy linepom2
-perp LineC2p2 C1p2_copy linepom2
-perp LineC3p1 C1p1_copy linepom3
-perp LineC3p2 C1p2_copy linepom3
-perp LineC7p1 C4p1_copy linepom3
-perp LineC7p2 C4p2_copy linepom3
-perp LineC6p1 C5p1_copy linepom2
-perp LineC6p2 C5p2_copy linepom2
-perp LineC8p1 C5p1_copy linepom3
-perp LineC8p2 C5p2_copy linepom3
-intersec C2p1_copy LineC2p1 linepom2
-intersec C2p2_copy LineC2p2 linepom2
-intersec C3p1_copy LineC3p1 linepom3
-intersec C3p2_copy LineC3p2 linepom3
-intersec C7p1_copy LineC7p1 linepom3
-intersec C7p2_copy LineC7p2 linepom3
-intersec C6p1_copy LineC6p1 linepom2
-intersec C6p2_copy LineC6p2 linepom2
-intersec C8p1_copy LineC8p1 linepom3
-intersec C8p2_copy LineC8p2 linepom3
-circle C1_copy C1p1_copy C1p2_copy
-circle C2_copy C2p1_copy C2p2_copy
-circle C3_copy C3p1_copy C3p2_copy
-circle C4_copy C4p1_copy C4p2_copy
-circle C5_copy C5p1_copy C5p2_copy
-circle C6_copy C6p1_copy C6p2_copy
-circle C7_copy C7p1_copy C7p2_copy
-circle C8_copy C8p1_copy C8p2_copy
-drawcircle C1_copy
-drawcircle C2_copy
-drawcircle C3_copy
-drawcircle C4_copy
-drawcircle C5_copy
-drawcircle C6_copy
-drawcircle C7_copy
-drawcircle C8_copy
-fillcircle C1_copy
-fillcircle C2_copy
-fillcircle C3_copy
-fillcircle C4_copy
-fillcircle C5_copy
-fillcircle C6_copy
-fillcircle C7_copy
-fillcircle C8_copy
+number j 1
+number x 320
+while { j <= 3 }
+{
+    point pom1_[j] x 0
+    point pom2_[j] x 300
+    line Lpom_[j] pom1_[j] pom2_[j]
+    expression x { x + 25 }
+    expression j { j + 1 }
+}
+
+line Lp1_[1] Cp1_[1] mid1
+line Lp2_[1] Cp2_[1] mid1
+line Lp1_[2] Cp1_[4] mid1
+line Lp2_[2] Cp2_[4] mid1
+line Lp1_[3] Cp1_[5] mid1
+line Lp2_[3] Cp2_[5] mid1
+
+number i 1
+while { i <= 3 }
+{
+    intersec Mc1_[i] Lp1_[i] Lpom_[1]
+    intersec Mc2_[i] Lp2_[i] Lpom_[1]
+    expression i { i + 1 }
+}
+
+perp Lperp1 Mc1_[1] Lpom_[2]
+perp Lperp2 Mc2_[1] Lpom_[2]
+intersec Mc1_[4] Lperp1 Lpom_[2]
+intersec Mc2_[4] Lperp2 Lpom_[2]
+
+perp Lperp3 Mc1_[3] Lpom_[2]
+perp Lperp4 Mc2_[3] Lpom_[2]
+intersec Mc1_[5] Lperp3 Lpom_[2]
+intersec Mc2_[5] Lperp4 Lpom_[2]
+
+perp Lperp5 Mc1_[1] Lpom_[3]
+perp Lperp6 Mc2_[1] Lpom_[3]
+intersec Mc1_[6] Lperp5 Lpom_[3]
+intersec Mc2_[6] Lperp6 Lpom_[3]
+
+perp Lperp7 Mc1_[2] Lpom_[3]
+perp Lperp8 Mc2_[2] Lpom_[3]
+intersec Mc1_[7] Lperp7 Lpom_[3]
+intersec Mc2_[7] Lperp8 Lpom_[3]
+
+perp Lperp9 Mc1_[3] Lpom_[3]
+perp Lperp10 Mc2_[3] Lpom_[3]
+intersec Mc1_[8] Lperp9 Lpom_[3]
+intersec Mc2_[8] Lperp10 Lpom_[3]
+
+number i 1
+while { i <= 8 }
+{
+    circle Mc_[i] Mc1_[i] Mc2_[i]
+    drawcircle Mc_[i]
+    fillcircle Mc_[i]
+    expression i { i + 1 }
+}
 
 point R 248 150 345 150
-line LineX1 C4p2_copy C7p2_copy
+line LineX1 Mc2_[2] Mc2_[7]
 point mid1 248 150
 point mid2 248 100
 line MID mid1 mid2
-
 perp Rline R LineX1
-
 intersec Rhelp Rline LineX1
 sim R_copy MID R
-
 perp Rline_copy R_copy LineX1
 intersec Rhelp_copy Rline_copy LineX1
+
 color 223 123 55
 circle Krug R Rhelp
 circle Krug_copy R_copy Rhelp_copy
@@ -131,3 +104,5 @@ drawcircle Krug
 drawcircle Krug_copy
 fillcircle Krug
 fillcircle Krug_copy
+
+animation_frames 200 20
