@@ -1,21 +1,22 @@
-dim 500 300
+dim 150 100
 
 array Cx { 8 }
 array Cy { 8 }
-number Cx[1] 100   number Cy[1] 100
-number Cx[2] 150   number Cy[2] 100
-number Cx[3] 200   number Cy[3] 100
-number Cx[4] 100   number Cy[4] 150
-number Cx[5] 100   number Cy[5] 200
-number Cx[6] 150   number Cy[6] 200
-number Cx[7] 200   number Cy[7] 150
-number Cx[8] 200   number Cy[8] 200
+% Smanjene koordinate tačaka
+number Cx[1] 30   number Cy[1] 33
+number Cx[2] 45   number Cy[2] 33
+number Cx[3] 60   number Cy[3] 33
+number Cx[4] 30   number Cy[4] 48
+number Cx[5] 30   number Cy[5] 63
+number Cx[6] 45   number Cy[6] 63
+number Cx[7] 60   number Cy[7] 48
+number Cx[8] 60   number Cy[8] 63
 
 color 140 159 179
 number i 1
 while { i <= 8 }
 {
-    expression y2 { Cy[i] + 20 }
+    expression y2 { Cy[i] + 6 }
     point Cp1_[i] Cx[i] Cy[i]
     point Cp2_[i] Cx[i] y2
     circle C_[i] Cp1_[i] Cp2_[i]
@@ -24,16 +25,17 @@ while { i <= 8 }
     expression i { i + 1 }
 }
 
-point mid1 500 150
-cmark_l mid1
+point mid1 150 48
+
 number j 1
-number x 320
+number x 96 % Smanjeno sa 320
 while { j <= 3 }
 {
     point pom1_[j] x 0
-    point pom2_[j] x 300
+    point pom2_[j] x 100 % Visina je sada 100
     line Lpom_[j] pom1_[j] pom2_[j]
-    expression x { x + 25 }
+    % drawline Lpom_[j]
+    expression x { x + 7 } % Smanjen razmak linija
     expression j { j + 1 }
 }
 
@@ -44,6 +46,9 @@ line Lp2_[2] Cp2_[4] mid1
 line Lp1_[3] Cp1_[5] mid1
 line Lp2_[3] Cp2_[5] mid1
 
+% drawline Lp1_[1]
+% drawline Lp2_[1]
+
 number i 1
 while { i <= 3 }
 {
@@ -52,6 +57,7 @@ while { i <= 3 }
     expression i { i + 1 }
 }
 
+% Logika konstrukcije ostaje ista, jer se oslanja na preseke linija
 perp Lperp1 Mc1_[1] Lpom_[2]
 perp Lperp2 Mc2_[1] Lpom_[2]
 intersec Mc1_[4] Lperp1 Lpom_[2]
@@ -86,12 +92,15 @@ while { i <= 8 }
     expression i { i + 1 }
 }
 
-point R 248 150 345 150
+point R 74 48 103 48
 line LineX1 Mc2_[2] Mc2_[7]
-point mid1 248 150
-point mid2 248 100
-line MID mid1 mid2
+% drawline LineX1
+point mid_pt 74 50
+point mid_pt2 74 30
+line MID mid_pt mid_pt2
+% drawline MID
 perp Rline R LineX1
+
 intersec Rhelp Rline LineX1
 sim R_copy MID R
 perp Rline_copy R_copy LineX1
